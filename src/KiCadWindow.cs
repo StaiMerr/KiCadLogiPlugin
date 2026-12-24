@@ -26,7 +26,21 @@ namespace Loupedeck.KiCadPlugin
         {
             this._log = log;
             // ponytail: polling; SetWinEventHook needs a message loop. 250 ms is faster than opening the ring.
-            this._timer = new Timer(_ => this.Poll(), null, 0, 250);
+            this._timer = new Timer(_ => this.OnTimer());
+        }
+
+        public void Start() => this._timer.Change(0, 250);
+
+        private void OnTimer()
+        {
+            try
+            {
+                this.Poll();
+            }
+            catch (Exception e)
+            {
+                this._log(e.ToString()); // An exception on a timer thread would take the whole service down.
+            }
         }
 
         public void Dispose() => this._timer.Dispose();

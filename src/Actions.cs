@@ -15,7 +15,7 @@ namespace Loupedeck.KiCadPlugin
         private KiCadPlugin KiCad => (KiCadPlugin)this.Plugin;
 
         private Bind Current(String id) =>
-            id != null && Bindings.Commands.TryGetValue(id, out var action) ? action.For(this.KiCad.Window?.Editor ?? Editor.None) : null;
+            id != null && Bindings.Commands.TryGetValue(id, out var action) ? action.For(this.KiCad.Window.Editor) : null;
 
         protected override Boolean OnLoad()
         {
@@ -46,7 +46,7 @@ namespace Loupedeck.KiCadPlugin
 
         private KiCadPlugin KiCad => (KiCadPlugin)this.Plugin;
 
-        private Editor Editor => this.KiCad.Window?.Editor ?? Editor.None;
+        private Editor Editor => this.KiCad.Window.Editor;
 
         protected override Boolean OnLoad()
         {

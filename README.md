@@ -26,8 +26,8 @@ Needs Windows, Logi Options+ with Logi Plugin Service 6.4 or newer and a .NET SD
     dotnet build
 
 The Debug build registers itself in the Logi Plugin Service through a `.link` file, so keep the
-folder where it is. The service loads unsigned plugins only with Developer mode turned on in the
-Options+ settings. Reload after a rebuild: `start loupedeck:plugin/KiCad/reload`.
+folder where it is. The service enables unsigned plugins only with Developer mode turned on
+(Options+ settings, or `logiplugintool devmode set true`). Reload after a rebuild: `start loupedeck:plugin/KiCad/reload`.
 
 ## Changing things
 
