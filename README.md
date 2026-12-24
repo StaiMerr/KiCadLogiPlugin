@@ -4,14 +4,16 @@ A Logi Options+ plugin that puts KiCad on the Actions Ring of the **MX Master 4*
 the editor you are in: the button that routes a track in the PCB editor draws a wire in the
 schematic editor.
 
-![Buttons of the default ring in both editors and both folders](docs/actions.svg)
+![The ring starts routing, switches layers, runs DRC, opens the 3D viewer and moves to the schematic editor](docs/demo.gif)
+
+*Animation: the KiCad windows are real, the ring is redrawn.*
 
 ## Install
 
 You need Windows, KiCad and [Logi Options+](https://www.logitech.com/software/logi-options-plus.html)
 with Logi Plugin Service 6.4 or newer (update Options+ if unsure).
 
-1. Download **`KiCad_1.0.0.lplug4`** from the
+1. Download **`KiCad_1.0.1.lplug4`** from the
    [latest release](https://github.com/StaiMerr/KiCadLogiPlugin/releases/latest).
 2. Double-click it. The Logi Plugin Service installs it in the background, usually without any message.
 3. Open Logi Options+, go to **Plugins**, find **KiCad** and switch it **ON**. The plugin is not
@@ -35,6 +37,8 @@ The ring for KiCad comes ready-made. Change it in Options+ like any other profil
 The log is in `%LOCALAPPDATA%\Logi\LogiPluginService\Logs\plugin_logs\KiCad.log`.
 
 ## What the buttons do
+
+![Buttons of the default ring in both editors and both folders](docs/actions.svg)
 
 | Button | PCB editor | Schematic editor |
 |---|---|---|
