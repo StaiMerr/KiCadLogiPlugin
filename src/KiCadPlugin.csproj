@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>Loupedeck.KiCadPlugin</RootNamespace>
+    <AssemblyName>KiCadPlugin</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <ServiceDir>$(ProgramW6432)\Logi\LogiPluginService\</ServiceDir>
+    <!-- ponytail: PluginApi.dll targets .NET 10. Compiling against the runtime that ships with the
+         Logi service lets the .NET 9 SDK build this. With the .NET 10 SDK installed: set net10.0 and
+         drop DisableImplicitFrameworkReferences and the System*.dll reference. -->
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\bin\$(Configuration)\win\</OutputPath>
+    <PackageDir>$(MSBuildProjectDirectory)\..\bin\$(Configuration)\</PackageDir>
+    <LinkFile>$(LocalAppData)\Logi\LogiPluginService\Plugins\KiCadPlugin.link</LinkFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(ServiceDir)PluginApi.dll" Private="false" />
+    <Reference Include="$(ServiceDir)System*.dll;$(ServiceDir)netstandard.dll;$(ServiceDir)mscorlib.dll" Exclude="$(ServiceDir)System*.Native.dll" Private="false" />
+    <EmbeddedResource Include="icons\*.svg" LogicalName="%(Filename)%(Extension)" />
+    <PackageFile Include="package\**\*" />
+  </ItemGroup>
+
+  <Target Name="CopyPackage" AfterTargets="Build">
+    <Copy SourceFiles="@(PackageFile)" DestinationFolder="$(PackageDir)%(RecursiveDir)" SkipUnchangedFiles="true" />
+    <!-- Debug builds are loaded by the Logi Plugin Service straight from bin\Debug. -->
+    <WriteLinesToFile Condition="'$(Configuration)' == 'Debug'" File="$(LinkFile)" Lines="$([System.IO.Path]::GetFullPath('$(PackageDir)'))" Overwrite="true" />
+  </Target>
+
+</Project>

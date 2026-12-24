@@ -1,0 +1,25 @@
+type: plugin4
+name: KiCad
+displayName: KiCad
+description: Context-aware KiCad actions for the Actions Ring. The same button routes a track in the PCB editor and draws a wire in the schematic editor.
+version: 1.0.0
+author: StaiMerr
+license: MIT
+licenseUrl: https://opensource.org/licenses/MIT
+supportPageUrl: https://github.com/StaiMerr/KiCadLogiPlugin/issues
+homePageUrl: https://github.com/StaiMerr/KiCadLogiPlugin
+
+pluginFileName: KiCadPlugin.dll
+pluginFolderWin: win
+
+supportedDevices:
+  - ActionsRing
+
+pluginCapabilities:
+  - HasApplication
+  - HasHapticMapping
+
+applicationPatterns:
+  processNamePattern: ^(kicad|pcbnew|eeschema)$
+
+minimumLoupedeckVersion: 6.4

@@ -1,0 +1,3 @@
+haptics:
+  unavailable:
+    DEFAULT: angry_alert

@@ -1,0 +1,4 @@
+events:
+  - name: unavailable
+    displayName: Action not available
+    description: The action does not exist in the active KiCad editor
