@@ -14,7 +14,13 @@
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <OutputPath>..\bin\$(Configuration)\win\</OutputPath>
     <PackageDir>$(MSBuildProjectDirectory)\..\bin\$(Configuration)\</PackageDir>
+    <Version>1.0.0</Version>
     <LinkFile>$(LocalAppData)\Logi\LogiPluginService\Plugins\KiCadPlugin.link</LinkFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <!-- No symbols: they would carry local paths into the published package. -->
+    <DebugType>none</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
@@ -28,6 +34,8 @@
     <Copy SourceFiles="@(PackageFile)" DestinationFolder="$(PackageDir)%(RecursiveDir)" SkipUnchangedFiles="true" />
     <!-- Debug builds are loaded by the Logi Plugin Service straight from bin\Debug. -->
     <WriteLinesToFile Condition="'$(Configuration)' == 'Debug'" File="$(LinkFile)" Lines="$([System.IO.Path]::GetFullPath('$(PackageDir)'))" Overwrite="true" />
+    <!-- Release builds make the installer, a plain zip. -->
+    <ZipDirectory Condition="'$(Configuration)' == 'Release'" SourceDirectory="$(PackageDir)" DestinationFile="$(MSBuildProjectDirectory)\..\bin\KiCad_$(Version).lplug4" Overwrite="true" />
   </Target>
 
 </Project>

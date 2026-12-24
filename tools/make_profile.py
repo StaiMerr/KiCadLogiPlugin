@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 
-# Clockwise from the top. "~" marks a scroll action, "/" a folder.
+# In slot order. "~" marks a scroll action, "/" a folder.
 RING = ["route", "via", "~rotate", "~layer", "check", "/Fabrication", "/Tools", "switch"]
 FOLDERS = {
     "Tools": ["3d", "fill", "update", "~grid", "~width", "measure", "properties", "fit"],
