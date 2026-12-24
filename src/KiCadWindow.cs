@@ -137,7 +137,7 @@ namespace Loupedeck.KiCadPlugin
                 GetClassName(child, name, name.Capacity);
                 if (name.ToString() == "wxGLCanvas" && IsWindowVisible(child))
                 {
-                    canvas = child;
+                    canvas = GetParent(child); // the panel KiCad itself focuses; numpad + is lost on the inner canvas
                 }
 
                 return canvas == IntPtr.Zero;
@@ -283,6 +283,7 @@ namespace Loupedeck.KiCadPlugin
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern Int32 GetMenuString(IntPtr menu, UInt32 item, StringBuilder text, Int32 size, UInt32 flags);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern Boolean PostMessage(IntPtr window, UInt32 message, IntPtr wParam, IntPtr lParam);
         [DllImport("user32.dll")] private static extern void keybd_event(Byte key, Byte scan, UInt32 flags, UIntPtr extra);
+        [DllImport("user32.dll")] private static extern IntPtr GetParent(IntPtr window);
         [DllImport("user32.dll")] private static extern UInt32 MapVirtualKey(UInt32 code, UInt32 mapType);
     }
 }

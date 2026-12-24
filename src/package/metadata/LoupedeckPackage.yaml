@@ -2,7 +2,7 @@ type: plugin4
 name: KiCad
 displayName: KiCad
 description: Context-aware KiCad actions for the Actions Ring. The same button routes a track in the PCB editor and draws a wire in the schematic editor.
-version: 1.0.0
+version: 1.0.1
 author: StaiMerr
 license: MIT
 licenseUrl: https://opensource.org/licenses/MIT
